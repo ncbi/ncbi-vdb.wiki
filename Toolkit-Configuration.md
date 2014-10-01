@@ -1,7 +1,8 @@
 # Configuring the Toolkit
 If you are using SRA Toolkit version 2.4 or higher, you should run the configuration tool, located within the bin subdirectory of the Toolkit package.
 
-Go to the "bin" subdirectory for the Toolkit and run the following command line: **./vdb-config -i **
+Go to the "bin" subdirectory for the Toolkit and run the following command line:
+**./vdb-config -i **
 
 This tool will setup your download/cache area for downloaded files and references.
 
