@@ -1,9 +1,11 @@
 Welcome to the **ncbi-vdb** wiki!
 
-This repository contains sources for libraries previously contained in _sratoolkit_. The latter is deprecated and will be removed after a period of time.
+This repository contains sources for the tools previously contained in sratoolkit. The latter is deprecated and will be removed on March 1st, 2015.
 
-This is the first release to use an install target in the makefiles. It was not provided previously because the majority of our users never had the admin privileges required to actually perform an installation. We will probably be modifying the scripts involved, so please bear with us as we make this adjustment.
+Release 2.4.4 contains several improvements, the most important of which is in the area of networking. A bug in our networking code was introduced recently that allowed HTTP server connection resets to go undetected, which manifested itself as a "corrupt blob" error. What was happening was that the download-on-demand code was properly detecting a dropped connection, but failing to report it to consuming code. The latter in turn saw blobs of invalid data, and correctly reported that they were corrupt.
 
-Similarly, we are now running a traditional-style configure script. In the past our build did not require much along the lines of configuration, but we will be shifting more of the work from the make pass to the configure pass during the coming days and perhaps weeks.
+The most common manifestation of this problem was with fastq-dump (see sra-tools), which seemed to encounter a corrupt blob error after dumping some number of reads. The reported problem was correct. However, the source of the error was not a corrupt download, but instead was the result of dropped connections with the HTTP server.
+
+This release corrects the problem with unreported cases of dropped connections, and so restores the expected behavior.
 
 ncbi-vdb depends upon includes from its sister repository **ngs**. The latter contains a new API that we will be using as the basis for tools introduced in the future.
