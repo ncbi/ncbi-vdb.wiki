@@ -27,15 +27,8 @@ By default, configure will select a build-output directory under your `$HOME` an
 6. Make the libraries:  
 `$ make`
 
-7. Become root:  
-`$ su`  
-`<enter-root-password>`
-
-8. Install the libraries and includes:  
-`# make install`
-
-9. Exit root shell:  
-`# exit`
+7. Install the libraries and includes (you may be asked for an admin password):  
+`$ sudo make install`
 
 At this point, the installation should be complete, although you will probably have to login again before all changes take place. If the installation is successful, you should find library code installed and an update to shell variables _(only AFTER logging in again)_. To verify update of your environment:  
 `$ echo $LD_LIBRARY_PATH`  # _should now have the path to your installed ncbi-vdb libraries_
