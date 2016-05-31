@@ -20,7 +20,9 @@ VDB has extensive and detailed logging capabilities that user code can both hook
         /* version is XXYYZZZZ in hex; XX is major version, YY is minor version; ZZZZ is revision
          * it is only informational
          *
-         * logLevel sets the minimum severity for messages to be logged; it is defined in log.h:
+         *
+         * logLevel sets the minimum severity for messages to be logged; it is defined in klib/log.h:
+         *
          *   klogFatal    fatal errors
          *   klogSys      errors from the system
          *   klogInt      internal software errors
@@ -29,11 +31,13 @@ VDB has extensive and detailed logging capabilities that user code can both hook
          *   klogInfo     non-errors, like progress or success messages
          *   klogDebug    debugging message which are not removed in release code
          *
+         *
          * debugFlag is for turning on debug messages for a particular module. These messages are removed
          * in release builds. This facility is extensive and extensible. The values are structured strings
          * `module` or `module-condition`. Each module has its own set of condition codes; I won't document
-         * them here. See klib/debug.h for the complete of current values. The modules currently defined are:
-         *   ALIGN   generally concerning accessing of reference sequences
+         * them here. See klib/debug.h for the complete list of current values.
+         * Some of the modules currently defined are:
+         *
          *   KDB     low-level database access
          *   KFG     configuration
          *   KNS     low-level network access
@@ -73,8 +77,6 @@ VDB has extensive and detailed logging capabilities that user code can both hook
     VDBLog::VDBLog(const char program[], int version, int logLevel, const char *debugFlag)
     {
         rc_t rc = 0;
-
-        count[0] = count[1] = count[2] = count[3] = 0;
 
         rc = KWrtInit(program, version);
         if (rc) throw std::runtime_error("KWrtInit failed!");
