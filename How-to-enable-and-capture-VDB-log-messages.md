@@ -29,7 +29,7 @@ VDB has extensive and detailed logging capabilities that user code can both hook
          *   klogErr      ordinary errors, generally related to inputs and data
          *   klogWarn     non-errors which may indicate an unusual condition
          *   klogInfo     non-errors, like progress or success messages
-         *   klogDebug    debugging message which are not removed in release code
+         *   klogDebug    debugging messages which are not removed in release code
          *
          *
          * debugFlag is for turning on debug messages for a particular module. These messages are removed
