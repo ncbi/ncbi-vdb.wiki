@@ -11,6 +11,15 @@ VDB has extensive and detailed logging capabilities that user code can both hook
     #include <klib/log.h>
     #include <klib/debug.h>
 
+    // a calling convention define for Windows
+    #ifndef CC
+     #if defined _MSC_VER
+      #define CC __cdecl
+     #else
+      #define CC
+     #endif
+    #endif
+
     class VDBLog
     {
         // in this example, we pump all logging to cerr, regardless of the type of log
@@ -20,8 +29,9 @@ VDB has extensive and detailed logging capabilities that user code can both hook
         }
 
         // declare callback function to hook into logging output
-        // for Windows builds, this function must use cdecl calling convention
-        static rc_t receive(void *p, const char *buffer, size_t size, size_t *written);
+        // for Windows builds, this function must use __cdecl calling convention
+        // ( see the "CC" macro defined above )
+        static rc_t CC receive(void *p, const char *buffer, size_t size, size_t *written);
     public:
         /* version is XXYYZZZZ in hex; XX is major version, YY is minor version; ZZZZ is revision
          * it is used to print a version number in log messages
@@ -84,7 +94,7 @@ VDB has extensive and detailed logging capabilities that user code can both hook
     //
     // "written" is an OUTPUT parameter for conveying the number of bytes actually written
     // by the callback function.
-    rc_t VDBLog::receive(void *user_data, const char *buffer, size_t size, size_t *written) {
+    rc_t CC VDBLog::receive(void *user_data, const char *buffer, size_t size, size_t *written) {
 
         // we initially passed in a VDBLog*
         VDBLog *const objp = static_cast<VDBLog *>(user_data);
