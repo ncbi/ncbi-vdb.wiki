@@ -1,15 +1,16 @@
 VDB has extensive and detailed logging capabilities that user code can both hook into and capture. This document will demonstrate how a c++ program using VDB might do this.
 
-    #include <iostream>
-    #include <string>
-    #include <stdexcept>
-
     // VERY IMPORTANT:
     // _DEBUGGING is needed to turn on debugging messages
     // VDB code does NOT obey DEBUG
     #define _DEBUGGING 1
     #include <klib/log.h>
     #include <klib/debug.h>
+
+    #include <iostream>
+    #include <string>
+    #include <stdexcept>
+    #include <assert.h>
 
     // a calling convention define for Windows
     #ifndef CC
