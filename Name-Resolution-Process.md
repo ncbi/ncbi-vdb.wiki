@@ -25,10 +25,10 @@ Using search paths obtained from **VDB** configuration, the resolver will try to
 Most users will not have a site repository available, but some do. If so, the site admins will have configured **VDB** to find objects in a shared area of network storage, accessible by multiple users. When VDB finds this search path in configuration, it will search for the file, e.g. "SRR000123.sra".
 
 ### 4a. Search the remote repository at NCBI - the SRA
-**VDB** will contact the name resolution service at NCBI over HTTP to request resolution of an accession. If found, the name resolver will reply with an **URL** that can be used to retrieve the object on-demand over HTTP.
+**VDB** will contact the name resolution service at NCBI over HTTPS to request resolution of an accession. If found, the name resolver will reply with an **URL** that can be used to retrieve the object on-demand over HTTPS.
 
 ### 4b. Determine where to cache partial downloads
-By default, **VDB** will cache data as they are retrieved over HTTP, storing them within the host filesystem in the user's cache area _(set up by configuration)._ This information not only serves as a means to store data as downloaded, but of course to read from previous results to reduce network traffic.
+By default, **VDB** will cache data as they are retrieved over HTTPS, storing them within the host filesystem in the user's cache area _(set up by configuration)._ This information not only serves as a means to store data as downloaded, but of course to read from previous results to reduce network traffic.
 
 ***
 
