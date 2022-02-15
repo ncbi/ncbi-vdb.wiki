@@ -1,43 +1,5 @@
-## Quick instructions for building and installing **ncbi-vdb** from source.
 
-1. Dependencies:  
-**ncbi-vdb** will attempt to utilize 3rd party libraries and development headers from your system if they can be located:  
-`  libxml2 ` _(needed for many loaders)_  
-`  libmagic` _(needed for copycat)_  
-`  libhdf5` _(needed for pacbio-load)_  
-If any of these libraries cannot be located, their functionality will be missing from our library.
-
-2. Create an **ncbi** source directory if needed.  
-While this is not strictly required, our configuration scripts will benefit by being able to locate related projects without asking for explicit paths:  
-`$ mkdir ncbi`
-
-3. Check out the sources:  
-`$ cd ncbi`  
-`$ git clone https://github.com/ncbi/ncbi-vdb.git`
-
-4. If you have not yet installed **ngs**, please get the sources at this point. It is not necessary to build and install _ngs_ yet, but since _ncbi-vdb_ contains an ngs "engine", it needs some header files:  
-`$ git clone https://github.com/ncbi/ngs.git`
-
-5. Configure the build:  
-`$ cd ncbi-vdb`  
-`$ ./configure`  
-By default, configure will select a build-output directory under your `$HOME` and will install under `/usr/local/ncbi-vdb` on Linux. The default settings can be changed, of course. For all options, you can run:  
-`$ ./configure --help`
-
-6. Make the libraries:  
-`$ make`
-
-7. Install the libraries and includes (you may be asked for an admin password):  
-`$ sudo make install`
-
-At this point, the installation should be complete, although you will probably have to login again before all changes take place. If the installation is successful, you should find library code installed and an update to shell variables _(only AFTER logging in again)_. To verify update of your environment:  
-`$ echo $LD_LIBRARY_PATH`  # _should now have the path to your installed ncbi-vdb libraries_
-
-## UPCOMING CHANGES ##
-
-Starting with Release 3.0.0:
-
-## How To Build From Source
+## How To Build From Source, starting from Release 3.0.0
 
 To build from source, you need one of the supported operating systems (Linux, Windows, MacOS) and CMake (minimum version 3.16). On Linux and MacOS you need the GNU C/C++ toolchain (On MacOS, you may also use CMake to generate an XCode project), on Windows a set of MS Build Tools for Visual Studio 2017 or 2019.
 
